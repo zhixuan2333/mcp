@@ -1,0 +1,29 @@
+[project]
+name = "mcp-gateway"
+version = "0.1.0"
+description = "One self-hosted MCP connector for InvenTree and DigiKey"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.13"
+dependencies = [
+    "fastmcp==4.2.11",
+    "httpx>=0.28,<1",
+    "inventree-mcp @ https://github.com/eiaro/inventree-mcp/archive/refs/tags/v1.0.0.tar.gz",
+]
+
+[project.scripts]
+mcp-gateway = "mcp_gateway.server:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.14"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.ruff]
+line-length = 110
