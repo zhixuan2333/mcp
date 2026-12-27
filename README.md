@@ -42,6 +42,19 @@ tokens for a given API (`aud`) with a scope. The steps use [Pocket ID](https://p
 5. **Claude.** Add a custom connector with your `PUBLIC_URL`, and the client ID and secret from step 1.
    With writing on, keep `inventree_apply_write_plan` and `inventree_apply_structure_plan` on "ask".
 
+## Claude Code
+
+A connector added in Claude also shows up in Claude Code when both use the same account. Otherwise run
+the server locally, with no public address or sign-in. Only the InvenTree and DigiKey parts of `.env` are
+needed:
+
+```sh
+claude mcp add --scope user parts -- \
+  uv run --frozen --directory ~/mcp --env-file ~/mcp/.env mcp-gateway --stdio
+```
+
+Replace `~/mcp` with the folder of this repository.
+
 ## Good to know
 
 - **InvenTree version:** inventree-mcp 1.0.0 only works with InvenTree API 570 (InvenTree 1.7).
