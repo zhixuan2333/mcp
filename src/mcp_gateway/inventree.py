@@ -1,4 +1,4 @@
-"""InvenTree: runs eiaro/inventree-mcp unchanged as a child process.
+"""InvenTree: runs eiaro/inventree-mcp as a child process, through ``inventree_child``.
 
 One child serves all requests, because it keeps planned changes in memory
 between the plan call and the apply call.
@@ -13,7 +13,7 @@ from fastmcp import FastMCP
 from fastmcp.client.transports import StdioTransport
 from fastmcp.server import create_proxy
 
-COMMAND = ["-m", "inventree_mcp"]
+COMMAND = ["-m", "mcp_gateway.inventree_child"]
 
 
 def build() -> FastMCP:
