@@ -4,7 +4,7 @@ One self-hosted [MCP](https://modelcontextprotocol.io) connector that gives Clau
 [InvenTree](https://inventree.org) inventory and the [DigiKey](https://www.digikey.com) catalogue.
 
 ```
-Claude ──HTTPS──> mcp ──> inventree_*  (eiaro/inventree-mcp, run unchanged inside)
+Claude ──HTTPS──> mcp ──> inventree_*  (eiaro/inventree-mcp, run inside)
                    │ └──> digikey_*    (DigiKey API)
                    └ checks a token from your OpenID Connect provider
 ```
@@ -57,8 +57,12 @@ Replace `~/mcp` with the folder of this repository.
 
 ## Good to know
 
-- **InvenTree version:** inventree-mcp 1.0.0 only works with InvenTree API 570 (InvenTree 1.7).
-  On other versions its tools report an error; DigiKey keeps working.
+- **InvenTree version:** works with InvenTree API 570 (InvenTree 1.7.4) and newer, and was checked with
+  570 and 614 (InvenTree 1.8.0). inventree-mcp 1.0.0 itself only allows 570;
+  `src/mcp_gateway/inventree_child.py` lifts that, so a later InvenTree could break some tools.
+- **InvenTree 1.8:** stock, build and sales order actions such as stock_add or build_issue need the
+  "change" role, where 1.7 asked for "add". Stock in a location with "Exclude from Stock" set is not
+  counted as in stock.
 - **DigiKey limits:** a standard app gets 1000 product calls a day. Each tool makes one call, and part
   data is cached for 10 minutes. Read DigiKey's
   [API agreement](https://developer.digikey.com/api-user-agreement) before you copy its data elsewhere.

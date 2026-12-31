@@ -203,6 +203,36 @@ def test_plan_survives_between_requests_and_a_crash_is_repaired(with_inventree, 
     assert result["structuredContent"]["result"] == 0
 
 
+def fake_inventree(api_version, calls):
+    async def answer(request: Request):
+        calls.append(f"{request.method} {request.url.path}")
+        if request.url.path == "/api/":
+            return JSONResponse({"server": "InvenTree", "version": "1.8.0", "apiVersion": api_version})
+        return JSONResponse({"count": 0, "next": None, "previous": None, "results": []})
+
+    return serve(Starlette(routes=[Route("/{path:path}", answer, methods=["GET", "POST"])]))
+
+
+@pytest.mark.parametrize("api_version", [570, 614, 9999])
+def test_inventree_570_and_newer_work(with_inventree, monkeypatch, api_version):
+    calls = []
+    monkeypatch.setenv("INVENTREE_BASE_URL", fake_inventree(api_version, calls))
+    base = start()
+    info = call(base, "inventree_get_server_info")["structuredContent"]
+    assert info["ordinary_operations_allowed"] and not info["blocking_reasons"]
+    assert bool(info["warnings"]) == (api_version > 570)
+    assert not call(base, "inventree_list_companies").get("isError")
+    assert "GET /api/company/" in calls
+
+
+def test_older_inventree_stays_blocked(with_inventree, monkeypatch):
+    calls = []
+    monkeypatch.setenv("INVENTREE_BASE_URL", fake_inventree(569, calls))
+    result = call(start(), "inventree_list_companies")
+    assert result["isError"] and "[incompatible_version]" in result["content"][0]["text"]
+    assert set(calls) == {"GET /api/"}
+
+
 def test_digikey_uses_few_calls(with_digikey):
     base = start()
     for quantity, unit in ((1, 10.0), (99, 10.0), (100, 7.5)):
