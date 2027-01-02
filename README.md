@@ -58,7 +58,7 @@ Replace `~/mcp` with the folder of this repository.
 ## Good to know
 
 - **InvenTree version:** works with InvenTree API 570 (InvenTree 1.7.4) and newer, and was checked with
-  570 and 614 (InvenTree 1.8.0). inventree-mcp 1.0.0 itself only allows 570;
+  570 and 614 (InvenTree 1.8.0 and 1.8.1). inventree-mcp 1.0.0 itself only allows 570;
   `src/mcp_gateway/inventree_child.py` lifts that, so a later InvenTree could break some tools.
 - **InvenTree 1.8:** stock, build and sales order actions such as stock_add or build_issue need the
   "change" role, where 1.7 asked for "add". Stock in a location with "Exclude from Stock" set is not
